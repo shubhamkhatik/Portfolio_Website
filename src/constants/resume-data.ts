@@ -12,6 +12,7 @@ export const bio = {
   description:`Frontend-focused Product Engineer with 4 years of experience specializing in high-performance React and Next.js ecosystems. Expert in bridging the gap between complex UI/UX and scalable backends using Node.js and TypeScript. Beyond traditional MERN stack development, I am actively architecting AI-native workflows, integrating LLMs via the Vercel AI SDK and LangChain to build intelligent, context-aware web applications.`,
   resumeUrl:
     "https://drive.google.com/file/d/1eKOWTp5quUohGGLYHTvCIU8ATGslBPP0/view?usp=sharing",
+  notionUrl: "https://thorn-pansy-71b.notion.site/ebd/7b8bc1534cbb833e808381d6dae4e3a3", 
   github: "https://github.com/shubhamkhatik",
   linkedin: "https://www.linkedin.com/in/shubhamkhatik/",
   x: "https://twitter.com/shubham_ktk",

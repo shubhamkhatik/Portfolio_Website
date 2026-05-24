@@ -1,5 +1,6 @@
 import { Github, Linkedin, Heart } from "lucide-react";
 import { bio } from "@/constants/resume-data";
+import Link from "next/link";
 
 const socialLinks = [
   { icon: Github, href: bio.github, label: "GitHub" },
@@ -13,14 +14,14 @@ export function Footer() {
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           {/* Logo & Copyright */}
           <div className="flex flex-col items-center md:items-start gap-2">
-            <a href="#home" className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-accent to-accent-blue flex items-center justify-center font-bold text-white text-xs">
+            <Link href="/" className="flex items-center gap-2">
+              <div className="w-8 h-8 rounded-lg bg-linear-to-br from-accent to-accent-blue flex items-center justify-center font-bold text-white text-xs">
                 SK
               </div>
               <span className="text-foreground font-semibold">
                 Shubham Khatik
               </span>
-            </a>
+            </Link>
             <p className="text-foreground-muted text-sm flex items-center gap-1">
               Built with <Heart size={12} className="text-red-400" /> using
               Next.js & Tailwind CSS

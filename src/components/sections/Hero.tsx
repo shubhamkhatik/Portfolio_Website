@@ -3,6 +3,7 @@
 import { useEffect, useReducer } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 import { Download, ExternalLink } from "lucide-react";
 import { bio } from "@/constants/resume-data";
 
@@ -150,16 +151,16 @@ export function Hero() {
             variants={item}
             className="flex flex-col sm:flex-row items-center lg:items-start justify-center lg:justify-start gap-4"
           >
-            <a
-              href="#projects"
+            <Link
+              href="/my-work"
               className="group flex items-center gap-2 px-8 py-3.5 rounded-full bg-linear-to-r from-accent to-accent-blue text-white font-medium hover:shadow-[0_0_40px_rgba(139,92,246,0.3)] transition-all duration-300 hover:scale-105"
             >
-              View My Work
+              Tech Skills
               <ExternalLink
                 size={16}
                 className="group-hover:translate-x-0.5 transition-transform"
               />
-            </a>
+            </Link>
             <a
               href={bio.resumeUrl}
               target="_blank"

@@ -1,19 +1,19 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { Clock, ExternalLink, Tag, Linkedin, Twitter, ChevronDown, ChevronUp } from "lucide-react";
+import {
+  Clock,
+  ExternalLink,
+  Tag,
+  ChevronDown,
+  ChevronUp,
+} from "lucide-react";
 import { SectionWrapper } from "@/components/layout/SectionWrapper";
-import { SocialHighlight } from "@/constants/social";
 import type { DevToArticle } from "@/lib/devto";
 
 const ARTICLES_PER_PAGE = 6;
-
-const platformIcons = {
-  linkedin: Linkedin,
-  twitter: Twitter,
-};
-
 interface BlogProps {
   articles: DevToArticle[];
 }
@@ -42,7 +42,8 @@ export function Blog({ articles }: BlogProps) {
           Latest from Dev.to
           {articles.length > 0 && (
             <span className="text-foreground-muted text-sm font-normal ml-auto">
-              Showing {Math.min(visibleCount, articles.length)} of {articles.length}
+              Showing {Math.min(visibleCount, articles.length)} of{" "}
+              {articles.length}
             </span>
           )}
         </h3>
@@ -60,18 +61,24 @@ export function Blog({ articles }: BlogProps) {
                     initial={{ opacity: 0, y: 30 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -20 }}
-                    transition={{ delay: (index % ARTICLES_PER_PAGE) * 0.08, duration: 0.5 }}
+                    transition={{
+                      delay: (index % ARTICLES_PER_PAGE) * 0.08,
+                      duration: 0.5,
+                    }}
                     className="glass rounded-2xl overflow-hidden glass-hover transition-all duration-300 group flex flex-col"
                   >
                     {/* Cover Image */}
                     {(article.cover_image || article.social_image) && (
-                      <div className="relative h-40 overflow-hidden">
-                        <img
+                      <div className="relative w-full h-40 overflow-hidden">
+                        <Image
                           src={article.cover_image || article.social_image || ""}
                           alt={article.title}
+                          fill
+                          sizes="100vw"
+                          unoptimized
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent" />
+                        <div className="absolute inset-0 bg-linear-to-t from-background/80 to-transparent" />
                       </div>
                     )}
 
@@ -126,11 +133,16 @@ export function Blog({ articles }: BlogProps) {
               <div className="flex items-center justify-center gap-3 mt-8">
                 {hasMore && (
                   <button
-                    onClick={() => setVisibleCount((prev) => prev + ARTICLES_PER_PAGE)}
+                    onClick={() =>
+                      setVisibleCount((prev) => prev + ARTICLES_PER_PAGE)
+                    }
                     className="group flex items-center gap-2 px-6 py-2.5 rounded-full glass glass-hover text-foreground-muted hover:text-foreground text-sm font-medium transition-all duration-300 hover:scale-105"
                   >
                     Show More
-                    <ChevronDown size={16} className="group-hover:translate-y-0.5 transition-transform" />
+                    <ChevronDown
+                      size={16}
+                      className="group-hover:translate-y-0.5 transition-transform"
+                    />
                   </button>
                 )}
                 {canCollapse && (
@@ -139,7 +151,10 @@ export function Blog({ articles }: BlogProps) {
                     className="group flex items-center gap-2 px-6 py-2.5 rounded-full glass glass-hover text-foreground-muted hover:text-foreground text-sm font-medium transition-all duration-300 hover:scale-105"
                   >
                     Show Less
-                    <ChevronUp size={16} className="group-hover:-translate-y-0.5 transition-transform" />
+                    <ChevronUp
+                      size={16}
+                      className="group-hover:-translate-y-0.5 transition-transform"
+                    />
                   </button>
                 )}
               </div>

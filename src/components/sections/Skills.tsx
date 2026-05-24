@@ -59,7 +59,7 @@ export function Skills() {
                     transition={{
                       delay: categoryIndex * 0.1 + skillIndex * 0.03,
                     }}
-                    className="px-3 py-1.5 text-sm rounded-lg bg-white/[0.03] border border-white/[0.06] text-foreground-muted hover:text-foreground hover:border-accent/30 hover:bg-accent/5 transition-all duration-300 cursor-default"
+                    className="px-3 py-1.5 text-sm rounded-lg bg-white/3 border border-white/6 text-foreground-muted hover:text-foreground hover:border-accent/30 hover:bg-accent/5 transition-all duration-300 cursor-default"
                   >
                     {skill}
                   </motion.span>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Download } from "lucide-react";
 import { bio } from "@/constants/resume-data";
@@ -18,6 +19,8 @@ const navLinks = [
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const pathname = usePathname();
+  const isHome = pathname === "/";
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 50);
@@ -50,8 +53,8 @@ export function Navbar() {
       >
         <nav className="max-w-7xl mx-auto px-6 flex items-center justify-between">
           {/* Logo */}
-          <a href="#home" className="group flex items-center gap-2">
-            <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-accent to-accent-blue flex items-center justify-center font-bold text-white text-sm">
+          <a href={isHome ? "#home" : "/"} className="group flex items-center gap-2">
+            <div className="w-9 h-9 rounded-lg bg-linear-to-br from-accent to-accent-blue flex items-center justify-center font-bold text-white text-sm">
               SK
             </div>
             <span className="text-foreground font-semibold text-lg hidden sm:block group-hover:text-accent transition-colors">
@@ -64,11 +67,11 @@ export function Navbar() {
             {navLinks.map((link) => (
               <a
                 key={link.href}
-                href={link.href}
+                href={isHome ? link.href : `/${link.href}`}
                 className="relative px-4 py-2 text-sm text-foreground-muted hover:text-foreground transition-colors group"
               >
                 {link.label}
-                <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-gradient-to-r from-accent to-accent-blue group-hover:w-3/4 transition-all duration-300" />
+                <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-linear-to-r from-accent to-accent-blue group-hover:w-3/4 transition-all duration-300" />
               </a>
             ))}
           </div>
@@ -78,7 +81,7 @@ export function Navbar() {
             href={bio.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden lg:flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-accent to-accent-blue text-white text-sm font-medium hover:shadow-[0_0_30px_rgba(139,92,246,0.3)] transition-all duration-300 hover:scale-105"
+            className="hidden lg:flex items-center gap-2 px-5 py-2.5 rounded-full bg-linear-to-r from-accent to-accent-blue text-white text-sm font-medium hover:shadow-[0_0_30px_rgba(139,92,246,0.3)] transition-all duration-300 hover:scale-105"
           >
             <Download size={14} />
             Resume
@@ -120,7 +123,7 @@ export function Navbar() {
                 {navLinks.map((link, i) => (
                   <motion.a
                     key={link.href}
-                    href={link.href}
+                    href={isHome ? link.href : `/${link.href}`}
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: i * 0.05 }}
@@ -135,7 +138,7 @@ export function Navbar() {
                 href={bio.resumeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-8 flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-accent to-accent-blue text-white font-medium hover:shadow-[0_0_30px_rgba(139,92,246,0.3)] transition-all"
+                className="mt-8 flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-linear-to-r from-accent to-accent-blue text-white font-medium hover:shadow-[0_0_30px_rgba(139,92,246,0.3)] transition-all"
               >
                 <Download size={16} />
                 Download Resume

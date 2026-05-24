@@ -64,7 +64,7 @@ export function Projects() {
               {project.skills.slice(0, 5).map((skill) => (
                 <span
                   key={skill}
-                  className="px-2.5 py-1 text-xs rounded-md bg-white/[0.03] border border-white/[0.06] text-foreground-muted"
+                  className="px-2.5 py-1 text-xs rounded-md bg-white/3 border border-white/6 text-foreground-muted"
                 >
                   {skill}
                 </span>
